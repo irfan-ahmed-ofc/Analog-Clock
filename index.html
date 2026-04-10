@@ -6,27 +6,36 @@
     <title>Analog Clock</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="container">
-        <div class="clock">
-            <div class="hand" id="hour" style="--clr:#ff3d58; --ht:120px; --wt:8px;"><i></i></div>
-            <div class="hand" id="minute" style="--clr:#00aeff; --ht:150px; --wt:7px;"><i></i></div>
-            <div class="hand" id="second" style="--clr:white; --ht:170px; --wt:4px;"><i></i></div>
 
-            <span style="--j:1;"><b>1</b></span>
-            <span style="--j:2;"><b>2</b></span>
-            <span style="--j:3;"><b>3</b></span>
-            <span style="--j:4;"><b>4</b></span>
-            <span style="--j:5;"><b>5</b></span>
-            <span style="--j:6;"><b>6</b></span>
-            <span style="--j:7;"><b>7</b></span>
-            <span style="--j:8;"><b>8</b></span>
-            <span style="--j:9;"><b>9</b></span>
-            <span style="--j:10;"><b>10</b></span>
-            <span style="--j:11;"><b>11</b></span>
-            <span style="--j:12;"><b>12</b></span>
+<body>
+
+<div class="container">
+    <h2>Analog Clock</h2>
+    <div id="digital-time">00:00:00</div>
+    <div id="digital-date">Loading...</div>
+    <div class="clock">
+        <div class="numbers">
+            <label style="--i:1"><span>1</span></label>
+            <label style="--i:2"><span>2</span></label>
+            <label style="--i:3"><span>3</span></label>
+            <label style="--i:4"><span>4</span></label>
+            <label style="--i:5"><span>5</span></label>
+            <label style="--i:6"><span>6</span></label>
+            <label style="--i:7"><span>7</span></label>
+            <label style="--i:8"><span>8</span></label>
+            <label style="--i:9"><span>9</span></label>
+            <label style="--i:10"><span>10</span></label>
+            <label style="--i:11"><span>11</span></label>
+            <label style="--i:12"><span>12</span></label>
+        </div>
+        <div class="indicator">
+            <span class="hand hour"></span>
+            <span class="hand minute"></span>
+            <span class="hand second"></span>
         </div>
     </div>
-    <script src="script.js"></script>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

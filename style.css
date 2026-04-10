@@ -1,78 +1,92 @@
-*{
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: sans-serif;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #111;
     color: #fff;
-}
-
-body{
-    background-color: rgb(33, 33, 34);
-    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    height: 100vh;
 }
 
-.clock{
-    position: relative;
-    border-radius: 50%;
-    width: 500px;
-    height: 500px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 20px solid #181229;
-    outline: 10px solid rgb(108, 108, 108);
-    outline-offset: -20px;
-}
-
-.container{
-    background-color: rgba(255, 255, 255, 0.05);
-    border-radius: 50%;
-    padding: 10px;
-    outline: 10px solid #3b3b31;
-    outline-offset: 5px;
-    box-shadow: 0 0 80px #000;
-}
-
-.clock span{
-    position: absolute;
-    transform: rotate(calc(30deg * var(--j)));
-    inset: 20px;
+.container {
     text-align: center;
 }
 
-.clock span b{
-    transform: rotate(calc(-30deg * var(--j)));
-    display: inline-block;
+#digital-time {
     font-size: 24px;
-    font-weight: 700;
-    height: 50px;
-    width: 50px;
+    margin-top: 10px;
 }
 
-.clock::before{
-    content: "";
+#digital-date {
+    font-size: 14px;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.clock {
+    width: 300px;
+    height: 300px;
+    border: 8px solid #00c6ff;
+    border-radius: 50%;
+    position: relative;
+    margin: auto;
+    box-shadow: 0 0 30px rgba(0,198,255,0.3);
+}
+
+.clock label {
     position: absolute;
+    inset: 20px;
+    text-align: center;
+    transform: rotate(calc(var(--i)*30deg));
+}
+
+.clock label span {
+    transform: rotate(calc(var(--i)*-30deg));
+    display: inline-block;
+    font-weight: bold;
+}
+
+.indicator {
     width: 10px;
     height: 10px;
+    background: #fff;
     border-radius: 50%;
-    background-color: white;
-    z-index: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
-.hand{
+.hand {
     position: absolute;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    transform: translateX(-50%);
 }
 
-.hand i{
-    position: absolute;
-    background-color: var(--clr);
-    height: var(--ht);
-    width: var(--wt);
-    z-index: 0;
+.hour {
+    height: 60px;
+    width: 6px;
+    background: #fff;
+}
+
+.minute {
+    height: 90px;
+    width: 4px;
+    background: #ccc;
+}
+
+.second {
+    height: 110px;
+    width: 2px;
+    background: #00c6ff;
 }

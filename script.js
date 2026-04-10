@@ -1,20 +1,24 @@
-let hour = document.getElementById('hour');
-let minute = document.getElementById('minute');
-let second = document.getElementById('second');
+const hourHand = document.querySelector(".hour");
+const minuteHand = document.querySelector(".minute");
+const secondHand = document.querySelector(".second");
 
-function displayTime(){
-    let date = new Date();
-    let hh = date.getHours();
-    let mm = date.getMinutes();
-    let ss = date.getSeconds();
+const digitalTime = document.getElementById("digital-time");
+const digitalDate = document.getElementById("digital-date");
 
-    let hRotation = 30 * hh + mm / 2 + ss / 120;
-    let mRotation = 6 * mm + ss / 10;
-    let sRotation = 6 * ss;
+function updateClock() {
+    const now = new Date();
 
-    hour.style.transform = `rotate(${hRotation}deg)`;
-    minute.style.transform = `rotate(${mRotation}deg)`;
-    second.style.transform = `rotate(${sRotation}deg)`;
+    const sec = now.getSeconds();
+    const min = now.getMinutes();
+    const hr = now.getHours();
+
+    secondHand.style.transform = `translateX(-50%) rotate(${sec * 6}deg)`;
+    minuteHand.style.transform = `translateX(-50%) rotate(${min * 6}deg)`;
+    hourHand.style.transform = `translateX(-50%) rotate(${hr * 30 + min/2}deg)`;
+
+    digitalTime.textContent = now.toLocaleTimeString();
+    digitalDate.textContent = now.toDateString();
 }
 
-setInterval(displayTime, 1000);
+setInterval(updateClock, 1000);
+updateClock();
